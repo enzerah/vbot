@@ -10,18 +10,18 @@ print("[LuqueBot] 🔍 Verificando versão... (local " .. localVersion .. ")")
 -- =============================================
 -- 🔎 URLs
 -- =============================================
-local URL_VERSION = "https://raw.githubusercontent.com/luquez/vbotbt/refs/heads/main/version.txt"
-local URL_MAIN    = "https://raw.githubusercontent.com/luquez/vbotbt/refs/heads/main/Main.lua"
+local URL_VERSION = "https://raw.githubusercontent.com/enzerah/vbot/refs/heads/main/version.txt"
+local URL_MAIN    = "https://raw.githubusercontent.com/enzerah/vbot/refs/heads/main/Main.lua"
 
-local URL_CORE = "https://raw.githubusercontent.com/luquez/vbotbt/refs/heads/main/Luquebot.lua"
-local URL_TOOLS = "https://raw.githubusercontent.com/luquez/vbotbt/refs/heads/main/tools.lua"
+local URL_CORE = "https://raw.githubusercontent.com/enzerah/vbot/refs/heads/main/Luquebot.lua"
+local URL_TOOLS = "https://raw.githubusercontent.com/enzerah/vbot/refs/heads/main/tools.lua"
 
-local URL_WIZ = "https://raw.githubusercontent.com/luquez/vbotbt/refs/heads/main/wiz.lua"
-local URL_DRUID = "https://raw.githubusercontent.com/luquez/vbotbt/refs/heads/main/druid.lua"
-local URL_DK  = "https://raw.githubusercontent.com/luquez/vbotbt/refs/heads/main/dk.lua"
-local URL_GUNS = "https://raw.githubusercontent.com/luquez/vbotbt/refs/heads/main/guns.lua"
-local URL_WAR  = "https://raw.githubusercontent.com/luquez/vbotbt/refs/heads/main/war.lua"
-local URL_ARCHER  = "https://raw.githubusercontent.com/luquez/vbotbt/refs/heads/main/archer.lua"
+local URL_WIZ = "https://raw.githubusercontent.com/enzerah/vbot/refs/heads/main/wiz.lua"
+local URL_DRUID = "https://raw.githubusercontent.com/enzerah/vbot/refs/heads/main/druid.lua"
+local URL_DK  = "https://raw.githubusercontent.com/enzerah/vbot/refs/heads/main/dk.lua"
+local URL_GUNS = "https://raw.githubusercontent.com/enzerah/vbot/refs/heads/main/guns.lua"
+local URL_WAR  = "https://raw.githubusercontent.com/enzerah/vbot/refs/heads/main/war.lua"
+local URL_ARCHER  = "https://raw.githubusercontent.com/enzerah/vbot/refs/heads/main/archer.lua"
 
 
 -- =============================================
