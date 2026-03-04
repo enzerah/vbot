@@ -4,6 +4,7 @@
 
 local localVersion = "1.0"
 local remoteVersion
+local sendUsagePing
 
 print("[LuqueBot] 🔍 Verificando versão... (local " .. localVersion .. ")")
 
@@ -131,6 +132,7 @@ HTTP.get(URL_VERSION .. "?nocache=" .. os.time(), function(data, err)
                     local nick = player:getName()
                     storage.luqueClassByChar[nick] = mod.name
                     print("[LuqueBot] 💾 Classe " .. mod.name .. " vinculada ao char " .. nick)
+                    sendUsagePing(mod.name)
                 end
             end)
 
@@ -148,6 +150,7 @@ HTTP.get(URL_VERSION .. "?nocache=" .. os.time(), function(data, err)
             for _, mod in ipairs(modules) do
                 if mod.name == saved then
                     executeRemote(mod.name .. ".lua", mod.url)
+                    sendUsagePing(saved)
                 end
             end
         else
@@ -162,7 +165,7 @@ end)
 
 
 
-local function sendUsagePing(className)
+sendUsagePing = function(className)
     if not HTTP or not player or not player.getName then return end
 
     local nick = player:getName()
@@ -174,12 +177,39 @@ local function sendUsagePing(className)
         "&version=" .. localVersion ..
         "&class=" .. (className or "none")
 
-    HTTP.get(url, function() end)
+    HTTP.get(url, function(_, err)
+        if err then
+            print("[LuqueBot] ❌ Falha no ping do macro: " .. tostring(err))
+            return
+        end
+        print("[LuqueBot] 📡 Ping enviado ao macro (nick=" .. nick .. ", class=" .. (className or "none") .. ")")
+    end)
 end
 
 -- ping básico ao iniciar
 schedule(3000, function()
-    sendUsagePing()
+    local attempts = 0
+    local maxAttempts = 12
+
+    local function tryPing()
+        attempts = attempts + 1
+
+        if player and player.getName then
+            local nick = player:getName()
+            if nick and nick ~= "" then
+                sendUsagePing()
+                return
+            end
+        end
+
+        if attempts < maxAttempts then
+            schedule(5000, tryPing)
+        else
+            print("[LuqueBot] ⚠️ Ping não enviado: nick indisponível após tentativas.")
+        end
+    end
+
+    tryPing()
 end)
 
 
